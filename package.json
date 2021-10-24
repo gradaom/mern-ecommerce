@@ -4,10 +4,10 @@
   "description": "MERN Ecommerce",
   "main": "server/index.js",
   "scripts": {
-    "build": "npm run build:clean && cross-env NODE_ENV=production webpack --progress --colors",
-    "build:clean": "rimraf ./dist",
-    "start": "cross-env NODE_ENV=development nodemon server",
-    "start:production": "cross-env NODE_ENV=production node server",
+    "build": "node init && npm run build:clean && cross-env NODE_ENV=production webpack --progress --colors",
+    "build:clean": "node init && rimraf ./dist",
+    "start": "node init && cross-env NODE_ENV=development nodemon server",
+    "start:production": "node init && cross-env NODE_ENV=production node server",
     "production": "npm run build",
     "postinstall": "npm run build",
     "test": "echo \"Error: no test specified\" && exit 1"
@@ -45,6 +45,7 @@
     "dotenv": "^8.0.0",
     "express": "^4.17.1",
     "font-awesome": "^4.7.0",
+    "helmet": "^4.6.0",
     "history": "^4.9.0",
     "jsonwebtoken": "^8.5.1",
     "mailchimp-api-v3": "^1.14.0",
@@ -74,7 +75,7 @@
     "redux": "^4.0.1",
     "redux-thunk": "^2.3.0",
     "simple-line-icons": "^2.4.1",
-	"socket.io": "^4.2.0",
+    "socket.io": "^4.2.0",
     "socket.io-client": "^4.2.0",
     "validatorjs": "^3.18.1"
   },
